@@ -22,7 +22,7 @@ export default function Register() {
         const result = await authentication.authenticateAsync();
 
         if (result.success) {
-            await asyncStorage.setItem("token", "true");
+            await asyncStorage.setItem("biomatric", "true");
             alert("Biometric enabled successfully!");
         }
     };
@@ -40,8 +40,8 @@ export default function Register() {
             }
             const formateUser = JSON.stringify(user);
             console.log(formateUser)
-            await asyncStorage.setItem("token", formateUser)
-            checkBiomatric();
+            await asyncStorage.setItem("user", formateUser)
+            await checkBiomatric();
             router.replace("/Login")
             // Alert.alert("succse fully register")
 
@@ -65,10 +65,10 @@ export default function Register() {
                     <TextInput placeholder='Enter the password...' value={password} onChangeText={setPassword} style={{ borderWidth: 1, borderColor: "green", width: 250 }} />
                 </View>
                 <View style={{ gap: 30, display: "flex", alignItems: "center" }}>
-                    <Pressable style={{ backgroundColor: "blue", width: 200, height: 40, display: "flex", alignItems: "center", justifyContent: "center" }} onPress={() => router.replace("/Login")}>
+                    <Pressable style={{ backgroundColor: "blue", width: 200, height: 40, display: "flex", alignItems: "center", justifyContent: "center" }} onPress={handleRegister}>
                         <Text style={{ color: "white", textAlign: "center", fontSize: 20 }} >Create new Account</Text>
                     </Pressable>
-                    <Pressable style={{ backgroundColor: "blue", width: 90, height: 50, display: "flex", alignItems: "center", justifyContent: "center" }} onPress={handleRegister}>
+                    <Pressable style={{ backgroundColor: "blue", width: 90, height: 50, display: "flex", alignItems: "center", justifyContent: "center" }} onPress={() => router.replace("/Login")}>
                         <Text style={{ color: "white", textAlign: "center", fontSize: 17 }}>Login</Text>
                     </Pressable>
                 </View>

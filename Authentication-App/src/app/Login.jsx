@@ -14,14 +14,18 @@ export default function LoginPage() {
       return Alert.alert("Please make sure enter the email and password")
     }
     try {
-      console.log("A")
-      const user = await asyncStorage.getItem("token");
-      console.log("B")
+
+      const user = await asyncStorage.getItem("user");
+      if (!user) {
+        return Alert.alert("User not found!")
+      }
+
       const res = JSON.parse(user);
       console.log("user deatail is a : ", res);
       if (res.password !== password || res.email !== email) {
         return Alert.alert("Invalid email and password")
       }
+      // await asyncStorage.removeItem("token");
       router.replace('/(tabs)/Home')
       Alert.alert("Login succssefully!")
 
@@ -36,7 +40,7 @@ export default function LoginPage() {
 
 
   const handleBiomatric = async () => {
-    const enabled = await asyncStorage.getItem("biometricEnabled");
+    const enabled = await asyncStorage.getItem("biomatric");
     if (enabled !== "true") {
       alert("Please enable fingerprint during registration");
       return;
@@ -45,7 +49,7 @@ export default function LoginPage() {
     const result = await authentication.authenticateAsync();
 
     if (result.success) {
-      router.replace("/Home");
+      router.replace("/(tabs)/Home");
     }
 
   }
