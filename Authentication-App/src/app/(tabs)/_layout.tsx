@@ -9,8 +9,8 @@ export default function TabLayout() {
                 tabBarInactiveTintColor: '#999',
                 tabBarStyle: {
                     height: 65,
-                    paddingBottom: 8,
-                    paddingTop: 8,
+                    paddingBottom: 0,
+                    paddingTop: 0,
                 },
             }}
         >
@@ -20,6 +20,17 @@ export default function TabLayout() {
                     title: 'Home',
                 }}
             />
+
+
+
+            <Tabs.Screen
+                name='Scanner'
+                options={{ title: 'QR' }}
+
+            />
+            <Tabs.Screen name='scan-details' options={{ title: 'Details' }} />
+            <Tabs.Screen name='scan-history' options={{ title: 'History' }} />
+
 
 
         </Tabs>
