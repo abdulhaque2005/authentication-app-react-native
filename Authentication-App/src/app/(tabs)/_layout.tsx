@@ -30,6 +30,8 @@ export default function TabLayout() {
             />
             <Tabs.Screen name='scan-details' options={{ title: 'Details' }} />
             <Tabs.Screen name='scan-history' options={{ title: 'History' }} />
+            <Tabs.Screen name='contacts' options={{ title: "Contact" }} />
+            <Tabs.Screen name='location' options={{ title: "Location" }} />
 
 
 

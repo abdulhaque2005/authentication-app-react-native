@@ -13,6 +13,11 @@ export default function LoginPage() {
     if (!email || !password) {
       return Alert.alert("Please make sure enter the email and password")
     }
+
+    if (password.length <= 6) {
+      Alert.alert("Please Enter the 6 character password!")
+      return;
+    }
     try {
 
       const user = await asyncStorage.getItem("user");

@@ -31,7 +31,11 @@ export default function Register() {
         try {
             if (!name || !password || !email) {
                 Alert.alert("Please fill the all input")
-                return <Text>Enetr the valid name email and password</Text>
+                return;
+            }
+            if (password.length <= 6) {
+                Alert.alert("Please Enter the 6 character password!")
+                return
             }
             const user = {
                 name: name,
